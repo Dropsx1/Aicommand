@@ -1,0 +1,23 @@
+[Unit]
+Description=Telegram Affiliate Funnel Bot & Split-Test Redirector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+Group=botuser
+WorkingDirectory=/opt/telegram-funnel-bot
+EnvironmentFile=/opt/telegram-funnel-bot/.env
+ExecStart=/opt/telegram-funnel-bot/.venv/bin/python /opt/telegram-funnel-bot/bot.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/telegram-funnel-bot/data
+
+[Install]
+WantedBy=multi-user.target
